@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAISAMER SYSTEM - ULTRA WIDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #000;
+            --card-bg: rgba(10, 10, 10, 0.92);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --accent-silver: linear-gradient(180deg, #fff 0%, #999 100%);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(1.jpg);
+            background-size: cover; background-position: center; background-attachment: fixed;
+            background-color: var(--primary-bg); color: #fff; height: 100vh;
+            display: flex; flex-direction: column; overflow: hidden; position: relative;
+        }
+
+        .bg-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 22vw; font-weight: 900; color: rgba(255, 255, 255, 0.02);
+            white-space: nowrap; z-index: 0; user-select: none; font-family: 'Orbitron', sans-serif;
+        }
+
+        /* --- LANDING --- */
+        #landing-page {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1;
+        }
+        .logo-title {
+            font-family: 'Orbitron', sans-serif; font-size: 80px;
+            letter-spacing: 15px; background: var(--accent-silver);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .enter-btn {
+            margin-top: 30px; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2); color: #fff;
+            padding: 18px 80px; font-size: 14px; letter-spacing: 6px;
+            cursor: pointer; transition: 0.3s;
+        }
+        .enter-btn:hover { background: #fff; color: #000; box-shadow: 0 0 30px rgba(255,255,255,0.2); }
+
+        /* --- MEMBER PAGE (BIG UI) --- */
+        #member-page {
+            display: none; height: 100vh; width: 100%;
+            justify-content: center; align-items: center; z-index: 1; padding: 20px;
+        }
+
+        .member-container {
+            width: 100%;
+            max-width: 750px; /* ขยายขนาดกรอบให้ใหญ่ขึ้นกว่าเดิม */
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            backdrop-filter: blur(30px);
+            display: flex; flex-direction: column;
+            max-height: 85vh; /* เพิ่มความสูงของกรอบ */
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        /* ล็อคส่วนหัวไว้ไม่ให้เลื่อนตาม */
+        .member-header { 
+            padding: 50px 50px 30px 50px; 
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(10,10,10,1), rgba(10,10,10,0));
+            z-index: 10;
+        }
+        .member-header h2 {
+            font-family: 'Orbitron', sans-serif; letter-spacing: 8px;
+            font-size: 32px; margin-bottom: 30px;
+        }
+        .search-box {
+            width: 100%; background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color); padding: 15px 25px;
+            color: #fff; border-radius: 12px; font-size: 16px; outline: none;
+            transition: 0.3s;
+        }
+        .search-box:focus { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+        /* --- ส่วนที่เลื่อนได้ (Scroll Area) --- */
+        .member-list {
+            overflow-y: auto; 
+            flex-grow: 1; 
+            padding: 10px 40px 40px 40px;
+            scroll-behavior: smooth;
+        }
+
+        /* ปรับแต่ง Scrollbar ให้ดูหรูหรา */
+        .member-list::-webkit-scrollbar { width: 4px; }
+        .member-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 10px; }
+
+        .member-item {
+            display: flex; align-items: center; padding: 25px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            transition: 0.3s ease;
+        }
+        .member-item:hover { 
+            background: rgba(255, 255, 255, 0.03); 
+            transform: scale(1.02); 
+            border-radius: 10px;
+        }
+
+        .avatar {
+            width: 70px; height: 70px; /* รูปใหญ่ขึ้นชัดเจน */
+            background: #222; border-radius: 50%;
+            margin-right: 25px; overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .member-info { flex-grow: 1; }
+        .member-name { font-size: 18px; font-weight: 700; letter-spacing: 1px; color: #fff; }
+        .member-rank { font-size: 12px; color: #aaa; text-transform: uppercase; margin-top: 6px; letter-spacing: 2px; }
+
+        .fb-icon {
+            opacity: 0.4; cursor: pointer; transition: 0.3s;
+            text-decoration: none; color: #fff; font-size: 22px; padding: 15px;
+        }
+        .fb-icon:hover { opacity: 1; color: #1877F2; transform: rotate(10deg); }
+
+        /* Footer */
+        footer {
+            position: absolute; bottom: 30px; width: 100%;
+            display: flex; justify-content: space-between;
+            padding: 0 50px; font-size: 11px; z-index: 2; opacity: 0.4;
+        }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        .hidden-item { display: none !important; }
+        .fade-in { display: flex !important; animation: fadeIn 1s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+
+<body>
+    <div class="bg-text" id="bg-logo">DAISAMER</div>
+
+    <section id="landing-page">
+        <h1 class="logo-title">DAISAMER</h1>
+        <button class="enter-btn" onclick="enterSystem()">ENTER SYSTEM</button>
+    </section>
+
+    <section id="member-page">
+        <div class="member-container">
+            <div class="member-header">
+                <h2>DAISAMER</h2>
+                <input type="text" id="searchInput" class="search-box" placeholder="SEARCH MEMBER..." onkeyup="searchMember()">
+            </div>
+
+            <div class="member-list">
+                
+              
+                </div>
+<div class="member-item">
+                <div class="avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1390736566896296056/1468579154587812043/605681236_122157528248684370_2642039516800595315_n.jpg?ex=6984886b&is=698336eb&hm=82d423ef9766d57d3eb89eadaae2a7dd8c2ca6c34c3d786e81152419e9c8566b&"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">WINWILL DAISAMER</div>
+                    <div class="member-rank">LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/keeps.i.2025/" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div>
+
+            <div class="member-item">
+                <div class="avatar">
+                    <img src="https://media.discordapp.net/attachments/1390736511250595850/1468582557158477986/image.png?ex=69848b96&is=69833a16&hm=705a7ca6f5cfdaff5896787858a917516bfd755c238cc5efe6cdf926eea932db&=&format=webp&quality=lossless"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">MINE DAISAMER</div>
+                    <div class="member-rank">LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/profile.php?id=61576904056487" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div>
+
+            <div class="member-item">
+                <div class="avatar">
+                    <img src="https://media.discordapp.net/attachments/1393293878047674453/1468579613268508786/5.jpg?ex=698488d8&is=69833758&hm=d986e67acfc44fe45c3f4b6b1eec534a422aa7fd5893c34f4057b6c655b14bac&=&format=webp&width=856&height=856"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">CALI DAISAMER</div>
+                    <div class="member-rank">CO-LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/cali.sun.290867" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div>
+            <div class="member-item">
+                <div class="avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1390736511250595850/1468581858127384819/486789151_1142317394607212_4604414435284355014_n.png?ex=69848aef&is=6983396f&hm=de4c504c093eb6967798f66f607bfc8e0d99db1f03ee6d8420b5e81a26158e0a&"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">LOSERR DAISAMER</div>
+                    <div class="member-rank">CO-LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/Glay.Noble.39" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div> 
+            <div class="member-item">
+                <div class="avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1390736511250595850/1468581858127384819/486789151_1142317394607212_4604414435284355014_n.png?ex=69848aef&is=6983396f&hm=de4c504c093eb6967798f66f607bfc8e0d99db1f03ee6d8420b5e81a26158e0a&"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">LOSERR DAISAMER</div>
+                    <div class="member-rank">CO-LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/Glay.Noble.39" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div> 
+       <div class="member-item">
+                <div class="avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1390736511250595850/1468581858127384819/486789151_1142317394607212_4604414435284355014_n.png?ex=69848aef&is=6983396f&hm=de4c504c093eb6967798f66f607bfc8e0d99db1f03ee6d8420b5e81a26158e0a&"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">LOSERR DAISAMER</div>
+                    <div class="member-rank">CO-LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/Glay.Noble.39" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div> 
+            <div class="member-item">
+                <div class="avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1390736511250595850/1468581858127384819/486789151_1142317394607212_4604414435284355014_n.png?ex=69848aef&is=6983396f&hm=de4c504c093eb6967798f66f607bfc8e0d99db1f03ee6d8420b5e81a26158e0a&"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">LOSERR DAISAMER</div>
+                    <div class="member-rank">CO-LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/Glay.Noble.39" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div> 
+            <div class="member-item">
+                <div class="avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1390736511250595850/1468581858127384819/486789151_1142317394607212_4604414435284355014_n.png?ex=69848aef&is=6983396f&hm=de4c504c093eb6967798f66f607bfc8e0d99db1f03ee6d8420b5e81a26158e0a&"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="member-info">
+                    <div class="member-name">POLO DAISAMER</div>
+                    <div class="member-rank">CO-LEADER</div>
+                </div>
+                <a href="https://www.facebook.com/Glay.Noble.39" target="_blank" class="fb-link">
+                    <div class="fb-icon">f</div>
+                </a>
+            </div> 
+        
+    </section>
+
+    <footer>
+        <div style="letter-spacing: 3px;">JOIN COMMUNITY</div>
+        <div style="letter-spacing: 2px;">DAISAMER © 2026</div>
+    </footer>
+
+    <script>
+        function enterSystem() {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('member-page').classList.add('fade-in');
+            document.getElementById('bg-logo').style.fontSize = '15vw';
+        }
+
+        function searchMember() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let items = document.getElementsByClassName('member-item');
+            for (let i = 0; i < items.length; i++) {
+                let name = items[i].querySelector('.member-name').innerText.toLowerCase();
+                items[i].classList.toggle('hidden-item', !name.includes(input));
+            }
+        }
+    </script>
+</body>
+
+</html>
